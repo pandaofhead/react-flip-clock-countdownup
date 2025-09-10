@@ -1,14 +1,17 @@
 {
-  "name": "@leenguyen/react-flip-clock-countdown",
-  "version": "1.7.1",
-  "description": "A 3D animated countdown component for React.",
-  "author": "leenguyen",
+  "name": "react-flip-clock-countdownup",
+  "version": "1.1.0",
+  "description": "A 3D animated countdown and countup component for React with date picker integration and enhanced styling options.",
+  "author": "pandaofhead",
   "license": "MIT",
-  "repository": "https://github.com/sLeeNguyen/react-flip-clock-countdown",
-  "bugs": {
-    "url": "https://github.com/sLeeNguyen/react-flip-clock-countdown/issues"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pandaofhead/react-flip-clock-countdownup.git"
   },
-  "homepage": "https://github.com/sLeeNguyen/react-flip-clock-countdown#readme",
+  "bugs": {
+    "url": "https://github.com/pandaofhead/react-flip-clock-countdownup/issues"
+  },
+  "homepage": "https://pandaofhead.github.io/react-flip-clock-countdownup",
   "main": "dist/index.js",
   "module": "dist/index.modern.js",
   "types": "dist/index.d.ts",
@@ -20,12 +23,17 @@
     "react",
     "typescript",
     "countdown",
+    "countup",
+    "timer",
     "flip-clock",
-    "react-component"
+    "react-component",
+    "3d-animation"
   ],
   "scripts": {
     "build": "microbundle-crl --raw --no-generateTypes --format modern,cjs",
     "start": "microbundle-crl watch --raw --no-generateTypes --format modern,cjs",
+    "predeploy": "cd examples/react-app && npm run build",
+    "deploy": "gh-pages -d examples/react-app/build",
     "prepare": "run-s build && husky install",
     "test": "run-s test:unit test:lint test:build",
     "test:build": "run-s build",
@@ -54,8 +62,10 @@
     "react": ">= 16.13.0"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "@babel/plugin-proposal-class-properties": "^7",
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@babel/plugin-proposal-unicode-property-regex": "^7.18.6",
+    "@babel/plugin-transform-unicode-property-regex": "^7.27.1",
     "@commitlint/cli": "^16.0.0",
     "@commitlint/config-conventional": "^16.0.0",
     "@testing-library/jest-dom": "^5.17.0",

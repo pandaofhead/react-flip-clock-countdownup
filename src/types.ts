@@ -37,6 +37,18 @@ export interface FlipClockCountdownProps
    */
   readonly to: Date | number | string;
   /**
+   * When set to `true`, the clock counts up from the moment it mounts
+   * instead of counting down to the `to` time.
+   *
+   * @default false
+   */
+  readonly isCountUp?: boolean;
+  /**
+   * Optional start time to count up from. If omitted and `isCountUp` is true,
+   * the component starts counting from the time it mounts.
+   */
+  readonly countUpFrom?: Date | number | string;
+  /**
    * Days will be shown in hours.
    *
    * @default false

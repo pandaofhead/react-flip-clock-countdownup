@@ -9,6 +9,10 @@ export interface FlipClockDigitProps {
   ready?: boolean;
   className?: string;
   style?: FlipClockCountdownProps['digitBlockStyle'];
+  /**
+   * When true, animate flip upwards instead of downwards.
+   */
+  isCountUp?: boolean;
 }
 
 type FlipClockDigitState = {

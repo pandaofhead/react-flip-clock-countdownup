@@ -40,9 +40,10 @@ export function pad(n: number): Digit[] {
 
 export function parseTimeDelta(
   timeDelta: FlipClockCountdownTimeDelta,
-  daysInHours: boolean
+  daysInHours: boolean,
+  countUp = false
 ): FlipClockCountdownTimeDeltaFormatted {
-  const nextTimeLeft = Math.max(0, timeDelta.total - 1);
+  const nextTimeLeft = countUp ? timeDelta.total + 1 : Math.max(0, timeDelta.total - 1);
   const nextTimeDelta = {
     total: nextTimeLeft,
     days: Math.floor(nextTimeLeft / (24 * 60 * 60)),

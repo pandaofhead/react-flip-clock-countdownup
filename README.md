@@ -1,211 +1,263 @@
-# react-flip-clock-countdown
+# react-flip-clock-countdownup
 
-> A 3D animated countdown component for React.
+> A 3D animated countdown and countup component for React with date picker integration and enhanced styling options.
 
-[![NPM](https://img.shields.io/npm/v/@leenguyen/react-flip-clock-countdown.svg)](https://www.npmjs.com/package/@leenguyen/react-flip-clock-countdown) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
+[![NPM](https://img.shields.io/npm/v/react-flip-clock-countdownup.svg)](https://www.npmjs.com/package/react-flip-clock-countdownup) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
 
 <div align="center">
   <img src="./resources/demo.gif" alt="react flip clock countdown demo" width="500" />
+  
+  <h3>🚀 <a href="https://pandaofhead.github.io/react-flip-clock-countdownup" target="_blank">Live Demo</a></h3>
+  <p>See all features in action with interactive examples and code snippets!</p>
 </div>
 
-## Install
+## ✨ Features
+
+- 🎯 **Countdown & Countup**: Both countdown and countup timer modes
+- 📅 **Date Picker Integration**: Select any date to start countup from
+- 🎨 **Customizable Styling**: Full control over colors, sizes, and animations
+- 📱 **Responsive Design**: Works on all screen sizes
+- ⚡ **TypeScript Support**: Full TypeScript definitions included
+- 🎭 **3D Flip Animation**: Smooth flip card animations
+- 🔧 **Flexible Configuration**: Show/hide sections, custom labels, and more
+
+## 📦 Install
 
 ```bash
-npm install --save @leenguyen/react-flip-clock-countdown
+npm install react-flip-clock-countdownup
 ```
 
-Or
+Or with yarn:
 
 ```bash
-yarn add @leenguyen/react-flip-clock-countdown
+yarn add react-flip-clock-countdownup
 ```
 
-## Props
-
-The <code>FlipClockCountdown</code> has all properties of `div` and additional props below
-
-| Name                       | Type                       | Required | Default                                   | Description                                                                                                                                                                          |
-| -------------------------- | -------------------------- | -------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **to**                     | `Date \| string \| number` | yes      |                                           | `Date` or timestamp in the future.                                                                                                                                                   |
-| **now**                    | `func`                     | no       | `Date.now`                                | Alternative handler for the current time.                                                                                                                                            |
-| **daysInHours**            | `boolean`                  | no       | `false`                                   | Days will be shown in hours.                                                                                                                                                         |
-| ~~**containerProps**~~     | `object`                   | no       | `undefined`                               | Props apply to the flip clock container. This prop is deprecated; apply directly to the `FlipClockCountdown` component.                                                              |
-| **onComplete**             | `func`                     | no       |                                           | Callback when countdown ends.<br>**Signature:**<br>`function() => void`                                                                                                              |
-| **onTick**                 | `func`                     | no       |                                           | Callback on every interval tick.<br>**Signature:**<br>`function({ timeDelta, completed }) => void`                                                                                   |
-| **renderMap**              | `Array<boolean>`           | no       | `[true, true, true, true]`                | Each element represents the render state of each section (day, hour, minute, second). If `true`, section will be rendered; `false` otherwise.                                        |
-| **labels**                 | `Array<string>`            | no       | `['Days', 'Hours', 'Minutes', 'Seconds']` | Custom array of labels for each section (day, hour, minute, second).                                                                                                                 |
-| **showLabels**             | `boolean`                  | no       | `true`                                    | Set to `false` to hide the labels.                                                                                                                                                   |
-| **showSeparators**         | `boolean`                  | no       | `true`                                    | Set to `false` to hide the separators (colon) between time units.                                                                                                                    |
-| **labelStyle**             | `React.CSSProperties`      | no       | `undefined`                               | Styles applied to labels (`font-size`, `color`, `width`, `height`, etc.).                                                                                                            |
-| **digitBlockStyle**        | `React.CSSProperties`      | no       | `undefined`                               | Styles applied to digit blocks (`font-size`, `color`, `width`, `height`, etc.).                                                                                                      |
-| **separatorStyle**         | `object`                   | no       | `undefined`                               | Styles applied to separator (colon), includes `size` and `color`.                                                                                                                    |
-| **dividerStyle**           | `object`                   | no       | `undefined`                               | Styles applied to divider, includes `color` and `height`.                                                                                                                            |
-| **spacing**                | `object`                   | no       | `undefined`                               | Modify the clock spacing.                                                                                                                                                            |
-| **duration**               | `number`                   | no       | `0.7`                                     | Duration (in seconds) for flip card animation. Valid range: (0, 1).                                                                                                                  |
-| **hideOnComplete**         | `boolean`                  | no       | `true`                                    | By default, hides the countdown when completed (or shows children if provided). Set to `false` to keep timer at zeros when completed.                                                |
-| **stopOnHiddenVisibility** | `boolean`                  | no       | `false`                                   | Stop the clock when the visibilityState is hidden. Prevents the component from getting out of sync when switching browser tabs.                                                      |
-| **renderOnServer**         | `boolean`                  | no       | `false`                                   | If `true`, the clock renders on the server with all digits set to zero. This helps prevent UI layout shifts during client-side hydration, especially in SSR frameworks like Next.js. |
-
-## Usage
-
-### Basic usage
+## 🚀 Quick Start
 
 ```tsx
-import React, { Component } from 'react';
+import React from 'react';
+import FlipClockCountdown from 'react-flip-clock-countdownup';
+import 'react-flip-clock-countdownup/dist/index.css';
 
-import FlipClockCountdown from '@leenguyen/react-flip-clock-countdown';
-import '@leenguyen/react-flip-clock-countdown/dist/index.css';
-
-class Example extends Component {
-  render() {
-    return <FlipClockCountdown to={new Date().getTime() + 24 * 3600 * 1000 + 5000} />;
-  }
-}
-```
-
-### Render a React Component when countdown is complete
-
-In case you want to change the output of the component, or want to signal that the countdown's work is done, you can do this by either using the onComplete callback or by specifying a React child within `<FlipClockCountdown></FlipClockCountdown>`, which will only be shown once the countdown is complete.
-
-```tsx
-import React, { Component } from 'react';
-
-import FlipClockCountdown from '@leenguyen/react-flip-clock-countdown';
-import '@leenguyen/react-flip-clock-countdown/dist/index.css';
-
-class Completed extends Component {
-  render() {
-    return <span>The countdown is complete</span>
-  }
-}
-
-class RenderByUsingReactChild extends Component {
-  render() {
-    return (
-      <FlipClockCountdown to={new Date().getTime() + 24 * 3600 * 1000 + 5000}>
-        <Completed />
-      </FlipClockCountdown>;
-    )
-  }
-}
-
-class RenderByUsingCallback extends Component {
-  constructor(props) {
-    super(props);
-
-    this.endTime = new Date().getTime() + 24 * 3600 * 1000 + 5000;
-    this.state = {
-      isCompleted: false
-    }
-
-    this.handleComplete = this.handleComplete.bind(this);
-  }
-
-  handleComplete() {
-    this.setState({ isCompleted: true });
-  }
-
-  render() {
-    return (
-      <React.Fragment>
-        {isCompleted && <Completed />}
-        <FlipClockCountdown onComplete={this.handleComplete} to={this.endTime} />
-      </React.Fragment>
-    )
-  }
-}
-```
-
-### Render a custom countdown
-
-#### Custom styles
-
-```tsx
-class Example extends Component {
-  render() {
-    return (
+function App() {
+  return (
+    <div>
+      {/* Countdown Timer */}
       <FlipClockCountdown
-        to={new Date().getTime() + 24 * 3600 * 1000 + 5000}
+        to={new Date().getTime() + 24 * 3600 * 1000}
         labels={['DAYS', 'HOURS', 'MINUTES', 'SECONDS']}
-        labelStyle={{ fontSize: 10, fontWeight: 500, textTransform: 'uppercase' }}
-        digitBlockStyle={{ width: 40, height: 60, fontSize: 30 }}
-        dividerStyle={{ color: 'white', height: 1 }}
-        separatorStyle={{ color: 'red', size: '6px' }}
-        duration={0.5}
-      >
-        Finished
-      </FlipClockCountdown>
-    );
-  }
+      />
+
+      {/* Countup Timer */}
+      <FlipClockCountdown isCountUp={true} to={0} labels={['DAYS', 'HOURS', 'MINUTES', 'SECONDS']} />
+    </div>
+  );
 }
+
+export default App;
 ```
 
-#### Custom styles via css
+## 📋 Props
+
+The `FlipClockCountdown` component accepts all standard `div` props plus the following:
+
+| Name                | Type                                   | Required | Default                                   | Description                                         |
+| ------------------- | -------------------------------------- | -------- | ----------------------------------------- | --------------------------------------------------- |
+| **to**              | `Date \| string \| number`             | yes      | -                                         | Target date for countdown or start date for countup |
+| **isCountUp**       | `boolean`                              | no       | `false`                                   | Enable countup mode instead of countdown            |
+| **labels**          | `[string, string, string, string]`     | no       | `['Days', 'Hours', 'Minutes', 'Seconds']` | Custom labels for each time unit                    |
+| **showLabels**      | `boolean`                              | no       | `true`                                    | Show/hide the labels                                |
+| **showSeparators**  | `boolean`                              | no       | `true`                                    | Show/hide separators (colons) between units         |
+| **renderMap**       | `[boolean, boolean, boolean, boolean]` | no       | `[true, true, true, true]`                | Show/hide each time section                         |
+| **digitBlockStyle** | `React.CSSProperties`                  | no       | -                                         | Styles for digit blocks                             |
+| **labelStyle**      | `React.CSSProperties`                  | no       | -                                         | Styles for labels                                   |
+| **separatorStyle**  | `object`                               | no       | -                                         | Styles for separators                               |
+| **dividerStyle**    | `object`                               | no       | -                                         | Styles for dividers                                 |
+| **duration**        | `number`                               | no       | `0.7`                                     | Animation duration (0-1)                            |
+| **hideOnComplete**  | `boolean`                              | no       | `true`                                    | Hide timer when countdown completes                 |
+| **onComplete**      | `function`                             | no       | -                                         | Callback when countdown completes                   |
+| **onTick**          | `function`                             | no       | -                                         | Callback on every tick                              |
+
+## 💡 Examples
+
+### Basic Countdown
 
 ```tsx
-import 'styles.css';
+<FlipClockCountdown to={new Date('2025-12-31').getTime()} labels={['DAYS', 'HOURS', 'MINUTES', 'SECONDS']} />
+```
 
-class Example extends Component {
-  render() {
-    return <FlipClockCountdown to={new Date().getTime() + 24 * 3600 * 1000 + 5000} className='flip-clock' />;
-  }
+### Countup Timer (Stopwatch)
+
+```tsx
+<FlipClockCountdown
+  isCountUp={true}
+  to={0}
+  labels={['HOURS', 'MINUTES', 'SECONDS']}
+  renderMap={[false, true, true, true]}
+/>
+```
+
+### Custom Styled Timer
+
+```tsx
+<FlipClockCountdown
+  to={new Date().getTime() + 2 * 60 * 60 * 1000}
+  digitBlockStyle={{
+    width: 60,
+    height: 80,
+    fontSize: 40,
+    background: 'linear-gradient(45deg, #667eea 0%, #764ba2 100%)',
+    color: 'white',
+    borderRadius: '10px'
+  }}
+  labelStyle={{
+    fontSize: 14,
+    fontWeight: 600,
+    color: '#333'
+  }}
+  separatorStyle={{ color: '#667eea', size: '10px' }}
+  duration={0.8}
+/>
+```
+
+### Date Picker Integration
+
+```tsx
+import React, { useState } from 'react';
+import FlipClockCountdown from 'react-flip-clock-countdownup';
+
+function DatePickerTimer() {
+  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+
+  return (
+    <div>
+      <input type='date' value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} />
+      <FlipClockCountdown
+        isCountUp={true}
+        to={new Date(selectedDate).getTime()}
+        labels={['DAYS', 'HOURS', 'MINUTES', 'SECONDS']}
+      />
+    </div>
+  );
 }
 ```
+
+### Hours, Minutes, Seconds Only
+
+```tsx
+<FlipClockCountdown
+  isCountUp={true}
+  to={0}
+  labels={['', 'HOURS', 'MINUTES', 'SECONDS']}
+  renderMap={[false, true, true, true]}
+  digitBlockStyle={{
+    background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+    color: 'white'
+  }}
+/>
+```
+
+## 🎨 CSS Custom Properties
+
+You can also style the component using CSS custom properties:
 
 ```css
-/* styles.css */
-
-.flip-clock {
-  --fcc-flip-duration: 0.5s; /* transition duration when flip card */
-  --fcc-spacing: 8px; /* space between unit times and separators */
-  --fcc-digit-block-width: 40px; /* width of digit card */
-  --fcc-digit-block-height: 60px; /* height of digit card, highly recommend in even number */
-  --fcc-digit-block-radius: 5px; /* border radius of digit card */
-  --fcc-digit-block-spacing: 5px; /* space between blocks in each unit of time */
-  --fcc-digit-font-size: 30px; /* font size of digit */
-  --fcc-digit-color: white; /* color of digit */
-  --fcc-label-font-size: 10px; /* font size of label */
-  --fcc-label-color: #ffffff; /* color of label */
-  --fcc-background: black; /* background of digit card */
-  --fcc-divider-color: white; /* color of divider */
-  --fcc-divider-height: 1px; /* height of divider */
-  --fcc-separator-size: 6px; /* size of colon */
-  --fcc-separator-color: red; /* color of colon */
+.my-timer {
+  --fcc-flip-duration: 0.8s;
+  --fcc-spacing: 10px;
+  --fcc-digit-block-width: 50px;
+  --fcc-digit-block-height: 70px;
+  --fcc-digit-block-radius: 8px;
+  --fcc-digit-font-size: 35px;
+  --fcc-digit-color: white;
+  --fcc-label-font-size: 12px;
+  --fcc-label-color: #333;
+  --fcc-background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  --fcc-separator-color: #667eea;
+  --fcc-separator-size: 8px;
 }
 ```
 
-#### Custom section to be rendered
+## 🔧 Development
 
-In case you don't want to display the date, use `renderMap` to custom render state of each section
+To set up a local development environment:
 
-```tsx
-class Example extends Component {
-  render() {
-    return (
-      <FlipClockCountdown to={new Date().getTime() + 24 * 3600 * 1000 + 5000} renderMap={[false, true, true, true]}>
-        Finished
-      </FlipClockCountdown>
-    );
-  }
-}
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/pandaofhead/react-flip-clock-countdownup.git
+   cd react-flip-clock-countdownup
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm start
+   ```
+
+4. Run the example app:
+   ```bash
+   cd examples/react-app
+   npm install
+   npm start
+   ```
+
+## 📝 Changelog
+
+### v1.1.0
+
+- ✨ Added date picker integration example
+- 🎨 Enhanced styling options
+- 📚 Updated documentation with comprehensive examples
+- 🔧 Improved TypeScript support
+
+### v1.0.0
+
+- 🎉 Initial release
+- 🎯 Countdown and countup functionality
+- 🎨 Customizable styling
+- 📱 Responsive design
+
+## 🚀 Deployment
+
+### GitHub Pages (Free Hosting)
+
+The demo is automatically deployed to GitHub Pages. To deploy manually:
+
+```bash
+# Deploy to GitHub Pages
+npm run deploy
+
+# Or use the deployment script
+./deploy.sh
 ```
 
-## Contributing
+Your demo will be available at: `https://pandaofhead.github.io/react-flip-clock-countdownup`
 
-The package is made up of 2 main folders:
+### Other Hosting Options
 
-- <code>/src</code> contains the FlipClockCountdown
-- <code>/examples</code> contains the create-react-app and create-next-app based demo website
+You can also deploy the built files from `examples/react-app/build/` to any static hosting service:
 
-To setup and run a local copy:
+- **Netlify**: Drag and drop the build folder
+- **Vercel**: Connect your GitHub repository
+- **Firebase Hosting**: Use Firebase CLI
+- **AWS S3**: Upload to S3 bucket with static website hosting
 
-1. Clone this repo with `https://github.com/sLeeNguyen/react-flip-clock-countdown`
-2. Run `npm install` in the **root** folder
-3. Run `npm install` in the **examples/react-app** folder
-4. In separate terminal windows, run `npm start` in the **root** and **examples/react-app** folders.
+## 🤝 Contributing
 
-When you're done working on your changes, feel free to send PRs with the details and include a screenshot if you've changed anything visually.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-## License
+## 📄 License
 
-MIT © [leenguyen](https://github.com/sLeenguyen)
+MIT © [pandaofhead](https://github.com/pandaofhead)
+
+## 🙏 Acknowledgments
+
+This project is based on the original [react-flip-clock-countdown](https://github.com/sLeeNguyen/react-flip-clock-countdown) by leenguyen, enhanced with additional features and improvements.

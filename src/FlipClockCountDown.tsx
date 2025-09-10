@@ -17,6 +17,8 @@ function FlipClockCountdown(props: FlipClockCountdownProps) {
     to,
     daysInHours = false,
     now = Date.now,
+    isCountUp = false,
+    countUpFrom,
     className,
     style,
     children,
@@ -45,17 +47,39 @@ function FlipClockCountdown(props: FlipClockCountdownProps) {
   const [isRealState, setIsRealState] = useState(renderOnServer);
   const [isTransitionReady, setIsTransitionReady] = useState(false);
   const countdownRef = React.useRef(0);
+  const fromTimeRef = React.useRef<number | null>(null);
 
   function clearTimer() {
     window.clearInterval(countdownRef.current);
   }
 
   function constructState(): FlipClockCountdownState {
-    const timeDelta = calcTimeDelta(to, now());
-    return {
-      timeDelta,
-      completed: timeDelta.total === 0
-    };
+    if (isCountUp) {
+      if (fromTimeRef.current == null) {
+        const start = countUpFrom !== undefined ? new Date(countUpFrom).getTime() : new Date(now()).getTime();
+        fromTimeRef.current = start;
+      }
+      const currentMs = new Date(now()).getTime();
+      let elapsed = Math.round((currentMs - (fromTimeRef.current as number)) / 1000);
+      if (elapsed < 0) elapsed = 0;
+      const timeDelta = {
+        total: elapsed,
+        days: Math.floor(elapsed / (24 * 60 * 60)),
+        hours: Math.floor((elapsed / 3600) % 24),
+        minutes: Math.floor((elapsed / 60) % 60),
+        seconds: Math.floor(elapsed % 60)
+      };
+      return {
+        timeDelta,
+        completed: false
+      };
+    } else {
+      const timeDelta = calcTimeDelta(to, now());
+      return {
+        timeDelta,
+        completed: timeDelta.total === 0
+      };
+    }
   }
 
   function tick() {
@@ -63,7 +87,7 @@ function FlipClockCountdown(props: FlipClockCountdownProps) {
     setState(newState);
     onTick(newState);
 
-    if (newState.completed) {
+    if (!isCountUp && newState.completed) {
       clearTimer();
       onComplete();
     }
@@ -106,7 +130,16 @@ function FlipClockCountdown(props: FlipClockCountdownProps) {
     }
 
     return clearFn;
-  }, [to, stopOnHiddenVisibility]);
+  }, [to, stopOnHiddenVisibility, isCountUp]);
+
+  // Reset starting point when switching to count-up or when `countUpFrom` changes
+  useEffect(() => {
+    if (isCountUp) {
+      fromTimeRef.current = countUpFrom !== undefined ? new Date(countUpFrom).getTime() : new Date(now()).getTime();
+    } else {
+      fromTimeRef.current = null;
+    }
+  }, [isCountUp, countUpFrom]);
 
   const containerStyles = useMemo<React.CSSProperties>(() => {
     const s = {
@@ -150,7 +183,7 @@ function FlipClockCountdown(props: FlipClockCountdownProps) {
   }, [digitBlockStyle]);
 
   const sections = React.useMemo(() => {
-    const formatted = parseTimeDelta(state.timeDelta, daysInHours);
+    const formatted = parseTimeDelta(state.timeDelta, daysInHours, isCountUp);
     const _renderMap = renderMap.length >= 4 ? renderMap.slice(0, 4) : defaultRenderMap;
     if (daysInHours) {
       _renderMap[0] = false; // Hide days if daysInHours is true
@@ -165,7 +198,7 @@ function FlipClockCountdown(props: FlipClockCountdownProps) {
       .filter((item) => item[0]);
   }, [renderMap, state]);
 
-  if (state?.completed && hideOnComplete) {
+  if (!isCountUp && state?.completed && hideOnComplete) {
     return <React.Fragment>{children}</React.Fragment>;
   }
 
