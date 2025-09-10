@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/react-flip-clock-countdownup/static/css/main.a99013f8.css",
+    "main.js": "/react-flip-clock-countdownup/static/js/main.d767c708.js",
+    "index.html": "/react-flip-clock-countdownup/index.html",
+    "main.a99013f8.css.map": "/react-flip-clock-countdownup/static/css/main.a99013f8.css.map",
+    "main.d767c708.js.map": "/react-flip-clock-countdownup/static/js/main.d767c708.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.a99013f8.css",
+    "static/js/main.d767c708.js"
+  ]
+}
